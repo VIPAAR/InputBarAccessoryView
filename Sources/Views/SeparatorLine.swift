@@ -37,10 +37,16 @@ import UIKit
  */
 open class SeparatorLine: UIView {
     
+#if os(visionOS)
+    static let screenScale = UITraitCollection.current.displayScale
+#else
+    static let screenScale = UIScreen.main.scale
+#endif
+    
     // MARK: - Properties
     
     /// The height of the line
-  open var height: CGFloat = 1.0 / UIScreen.main.scale {
+  open var height: CGFloat = 1.0 / screenScale {
         didSet {
             constraints.filter { $0.identifier == "height" }.forEach { $0.constant = height } // Assumes constraint was given an identifier
             invalidateIntrinsicContentSize()

@@ -402,9 +402,11 @@ open class InputBarAccessoryView: UIView {
     
     /// Adds the required notification observers
     private func setupObservers() {
+#if os(iOS)
         NotificationCenter.default.addObserver(self,
                                                selector: #selector(InputBarAccessoryView.orientationDidChange),
                                                name: UIDevice.orientationDidChangeNotification, object: nil)
+#endif
         NotificationCenter.default.addObserver(self,
                                                selector: #selector(InputBarAccessoryView.inputTextViewDidChange),
                                                name: UITextView.textDidChangeNotification, object: inputTextView)
@@ -613,10 +615,15 @@ open class InputBarAccessoryView: UIView {
     ///
     /// - Returns: Max Height
     open func calculateMaxTextViewHeight() -> CGFloat {
+#if os(visionOS)
+        // TODO: hxie: Hard code a value for now to make the code compatible with visionOS
+        return 80
+#else
         if traitCollection.verticalSizeClass == .regular {
             return (UIScreen.main.bounds.height / 3).rounded(.down)
         }
         return (UIScreen.main.bounds.height / 5).rounded(.down)
+#endif
     }
     
     // MARK: - Layout Helper Methods

@@ -44,12 +44,15 @@ open class InputBarSendButton: InputBarButtonItem {
 
     private let activityView: UIActivityIndicatorView = {
         let view: UIActivityIndicatorView
-        
+#if os(visionOS)
+        view = UIActivityIndicatorView(style: .medium)
+#else
         if #available(iOS 13.0, *) {
             view = UIActivityIndicatorView(style: .medium)
         } else {
             view = UIActivityIndicatorView(style: .gray)
         }
+#endif
         
         view.isUserInteractionEnabled = false
         view.isHidden = true

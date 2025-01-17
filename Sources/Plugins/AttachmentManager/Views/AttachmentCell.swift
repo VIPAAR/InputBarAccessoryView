@@ -38,11 +38,15 @@ open class AttachmentCell: UICollectionViewCell {
     public let containerView: UIView = {
         let view = UIView()
         view.translatesAutoresizingMaskIntoConstraints = false
+#if os(visionOS)
+        view.backgroundColor = .systemGray6
+#else
         if #available(iOS 13, *) {
             view.backgroundColor = .systemGray6
         } else {
             view.backgroundColor = .groupTableViewBackground
         }
+#endif
         view.layer.cornerRadius = 8
         view.clipsToBounds = true
         return view

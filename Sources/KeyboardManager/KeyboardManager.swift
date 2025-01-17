@@ -197,12 +197,14 @@ open class KeyboardManager: NSObject, UIGestureRecognizerDelegate {
     /// - Returns: Self
     @discardableResult
     open func bind(to scrollView: UIScrollView) -> Self {
+#if os(iOS)
         self.scrollView = scrollView
         self.scrollView?.keyboardDismissMode = .interactive // allows dismissing keyboard interactively
         let recognizer = UIPanGestureRecognizer(target: self, action: #selector(handlePanGestureRecognizer))
         recognizer.delegate = self
         self.panGesture = recognizer
         self.scrollView?.addGestureRecognizer(recognizer)
+#endif
         return self
     }
     
@@ -314,7 +316,11 @@ open class KeyboardManager: NSObject, UIGestureRecognizerDelegate {
     
     /// Only receive a `UITouch` event when the `scrollView`'s keyboard dismiss mode is interactive
     open func gestureRecognizer(_ gestureRecognizer: UIGestureRecognizer, shouldReceive touch: UITouch) -> Bool {
+#if os(visionOS)
+        return false
+#else
         return scrollView?.keyboardDismissMode == .interactive
+#endif
     }
     
     /// Only recognice simultaneous gestures when its the `panGesture`
