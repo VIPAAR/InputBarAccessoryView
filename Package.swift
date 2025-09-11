@@ -1,11 +1,14 @@
-// swift-tools-version:5.3
+// swift-tools-version:6.0
 // The swift-tools-version declares the minimum version of Swift required to build this package.
 
 import PackageDescription
 
 let package = Package(
     name: "InputBarAccessoryView",
-    platforms: [.iOS(.v12)],
+    platforms: [
+		.iOS(.v16),
+		.visionOS(.v2)
+    ],
     products: [
         .library(
             name: "InputBarAccessoryView",
@@ -18,5 +21,5 @@ let package = Package(
             exclude: ["Supporting/Info.plist"]
         )
     ],
-    swiftLanguageVersions: [.v5]
+    swiftLanguageModes: [.v5]
 )
